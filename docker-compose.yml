@@ -1,0 +1,21 @@
+services:
+  nginx:
+    build: ./nginx
+    container_name: nginx_app
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    depends_on: 
+      - backend
+    networks: 
+      - app-net 
+  backend:
+    build: ./backend
+    container_name: backend_app
+    restart: unless-stopped
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge
